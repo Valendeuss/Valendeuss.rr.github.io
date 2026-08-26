@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RR BarberStudio — Barbería en Berazategui</title>
+<meta name="description" content="RR BarberStudio, barbería de hombre en Berazategui. Cortes, barba y afeitado clásico. Lunes a sábado de 9:30 a 21:00 h. Valoración 5,0/5 en Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0b;
+    --charcoal:#151517;
+    --charcoal-2:#1e1e21;
+    --charcoal-3:#28282c;
+    --line:rgba(237,232,223,0.09);
+    --line-strong:rgba(237,232,223,0.16);
+    --cream:#efe9df;
+    --cream-dim:#c9c3b8;
+    --muted:#8d897f;
+    --copper:#c2914e;
+    --copper-light:#e6c07f;
+    --copper-dark:#8a6431;
+    --copper-glow:rgba(194,145,78,0.35);
+    --serif:'Fraunces', 'Georgia', serif;
+    --sans:'Work Sans', -apple-system, sans-serif;
+    --mono:'Space Mono', monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit;}
+
+  ::selection{background:var(--copper);color:var(--black);}
+
+  :focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;}
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 clamp(20px,5vw,48px);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--copper-light);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--copper);
+    display:inline-block;
+  }
+
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;}
+
+  /* ---------- diagonal stripe signature motif ---------- */
+  .stripes{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .stripes span{
+    position:absolute;
+    top:-20%;
+    width:1px;
+    height:140%;
+    background:linear-gradient(180deg, transparent, var(--copper) 35%, var(--copper-light) 50%, var(--copper) 65%, transparent);
+    opacity:.5;
+    transform:rotate(12deg);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .9s var(--ease), transform .9s var(--ease);
+    transition-delay:var(--d,0s);
+  }
+  [data-reveal].is-visible{opacity:1;transform:translateY(0);}
+  [data-reveal="fade"]{transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    [data-reveal]{transition:none;opacity:1;transform:none;}
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    padding:22px 0;
+    transition:padding .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(10,10,11,0.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;}
+
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:40px;height:40px;
+    border:1px solid var(--copper);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:15px;
+    color:var(--copper-light);
+    flex-shrink:0;
+  }
+  .brand-word{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.01em;}
+  .brand-word em{font-style:normal;color:var(--copper-light);}
+
+  nav.links{display:flex;gap:36px;align-items:center;}
+  nav.links a{
+    font-size:14px;color:var(--cream-dim);
+    position:relative;
+    padding:4px 0;
+    transition:color .25s;
+  }
+  nav.links a::after{
+    content:'';position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--copper-light);
+    transition:width .3s var(--ease);
+  }
+  nav.links a:hover{color:var(--cream);}
+  nav.links a:hover::after{width:100%;}
+
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 26px;
+    font-size:13.5px;font-weight:600;
+    letter-spacing:.03em;
+    border-radius:2px;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--copper-light), var(--copper));
+    color:#171310;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px var(--copper-glow);}
+  .btn-ghost{
+    border:1px solid var(--line-strong);
+    color:var(--cream);
+  }
+  .btn-ghost:hover{border-color:var(--copper);color:var(--copper-light);}
+  .btn-sm{padding:10px 18px;font-size:13px;}
+
+  .burger{display:none;width:26px;height:20px;position:relative;flex-shrink:0;}
+  .burger span{
+    position:absolute;left:0;width:100%;height:1.5px;background:var(--cream);
+    transition:transform .35s var(--ease), opacity .35s var(--ease), top .35s var(--ease);
+  }
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:9px;}
+  .burger span:nth-child(3){top:18px;}
+  .burger.open span:nth-child(1){top:9px;transform:rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){top:9px;transform:rotate(-45deg);}
+
+  .mobile-panel{
+    position:fixed;inset:0;top:0;
+    background:var(--black);
+    z-index:99;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:34px;
+    transform:translateY(-100%);
+    transition:transform .5s var(--ease);
+  }
+  .mobile-panel.open{transform:translateY(0);}
+  .mobile-panel a{font-family:var(--serif);font-size:28px;color:var(--cream);}
+  .mobile-panel a:hover{color:var(--copper-light);}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    padding:150px 0 90px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 90% 60% at 80% 0%, rgba(194,145,78,0.14), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 10% 100%, rgba(194,145,78,0.08), transparent 60%),
+      var(--black);
+  }
+  .hero .container{position:relative;z-index:2;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:60px;
+    align-items:center;
+  }
+
+  .hero h1{
+    font-size:clamp(42px,6.4vw,84px);
+    line-height:1.02;
+    margin:22px 0 26px;
+    color:var(--cream);
+  }
+  .hero h1 .accent{
+    font-style:italic;
+    font-weight:500;
+    color:var(--copper-light);
+  }
+  .hero p.lede{
+    font-size:17px;
+    color:var(--cream-dim);
+    max-width:46ch;
+    margin-bottom:36px;
+  }
+
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px;}
+
+  .hero-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .hero-strip .item{
+    padding:18px 26px 0 0;
+    margin-right:26px;
+    flex:1 1 160px;
+  }
+  .hero-strip .item strong{
+    display:block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .hero-strip .item span{font-size:14.5px;color:var(--cream);}
+  #hero-status-dot{
+    display:inline-block;width:7px;height:7px;border-radius:50%;
+    margin-right:7px;position:relative;top:-1px;
+    background:#6c6a63;
+  }
+  #hero-status-dot.open{background:#7fbf6a;box-shadow:0 0 8px #7fbf6a;}
+  #hero-status-dot.closed{background:#c2694e;}
+
+  /* rating badge */
+  .rating-card{
+    position:relative;
+    border:1px solid var(--line-strong);
+    background:linear-gradient(160deg, var(--charcoal-2), var(--charcoal));
+    padding:34px 30px;
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .rating-card .stripes span:nth-child(1){left:12%;}
+  .rating-card .stripes span:nth-child(2){left:32%;}
+  .rating-card .stripes span:nth-child(3){left:70%;}
+  .rating-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;position:relative;z-index:1;}
+  .rating-score{font-family:var(--serif);font-size:56px;font-weight:700;color:var(--copper-light);line-height:1;}
+  .rating-stars{color:var(--copper-light);font-size:18px;letter-spacing:3px;margin-top:8px;}
+  .rating-sub{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+  .rating-quote{
+    position:relative;z-index:1;
+    font-size:15px;color:var(--cream-dim);
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    font-style:italic;
+    font-family:var(--serif);
+  }
+  .rating-quote span{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+
+  /* ============ SECTION SHELL ============ */
+  section{position:relative;padding:120px 0;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(30px,4.2vw,46px);margin-top:18px;line-height:1.08;}
+  .section-head p{color:var(--cream-dim);margin-top:18px;font-size:16px;max-width:52ch;}
+  .divider{
+    height:1px;
+    width:100%;
+    background:linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+  }
+
+  /* ============ ABOUT ============ */
+  .about{background:var(--charcoal);}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;}
+  .about-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border:1px solid var(--line-strong);
+    border-radius:3px;
+    background:linear-gradient(150deg, var(--charcoal-3), var(--black));
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .about-visual svg{width:56%;height:56%;}
+  .about-visual::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(194,145,78,0.16), transparent 55%);
+  }
+  .about-copy p{color:var(--cream-dim);font-size:16.5px;margin-bottom:20px;max-width:56ch;}
+  .about-copy p:first-of-type{color:var(--cream);font-size:19px;font-family:var(--serif);line-height:1.5;}
+
+  .about-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:36px;border:1px solid var(--line);}
+  .about-facts div{background:var(--charcoal);padding:20px 22px;}
+  .about-facts strong{display:block;font-family:var(--serif);font-size:26px;color:var(--copper-light);}
+  .about-facts small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+
+  /* ============ SERVICIOS ============ */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--black);
+    padding:40px 32px;
+    position:relative;
+    overflow:hidden;
+    transition:background .4s var(--ease);
+  }
+  .service-card::before{
+    content:'';
+    position:absolute;left:0;top:0;bottom:0;width:2px;
+    background:var(--copper);
+    transform:scaleY(0);
+    transform-origin:bottom;
+    transition:transform .45s var(--ease);
+  }
+  .service-card:hover{background:var(--charcoal);}
+  .service-card:hover::before{transform:scaleY(1);}
+  .service-card:hover .service-icon{
+    color:var(--copper-light);
+    transform:translateY(-4px);
+  }
+  .service-icon{
+    width:38px;height:38px;
+    color:var(--cream-dim);
+    margin-bottom:26px;
+    transition:transform .4s var(--ease), color .4s;
+  }
+  .service-card h3{font-size:21px;margin-bottom:10px;font-weight:600;}
+  .service-card p{color:var(--muted);font-size:14.5px;line-height:1.65;}
+  .service-num{
+    position:absolute;top:28px;right:30px;
+    font-family:var(--mono);font-size:11px;color:var(--line-strong);
+  }
+
+  /* ============ HORARIO ============ */
+  .schedule{background:var(--charcoal);}
+  .schedule-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:start;}
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+  .day-card{
+    border:1px solid var(--line-strong);
+    border-radius:3px;
+    padding:18px 8px 16px;
+    text-align:center;
+    background:var(--charcoal-2);
+    transition:transform .35s var(--ease), border-color .35s, background .35s;
+  }
+  .day-card .d{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+  .day-card .h{font-size:12.5px;color:var(--cream-dim);line-height:1.4;}
+  .day-card.closed .h{color:var(--muted);}
+  .day-card.closed{opacity:.55;}
+  .day-card.open-day{border-color:var(--copper-dark);}
+  .day-card.today{
+    background:linear-gradient(160deg, var(--copper), var(--copper-dark));
+    border-color:var(--copper);
+    transform:translateY(-6px);
+  }
+  .day-card.today .d,.day-card.today .h{color:#181209;font-weight:600;}
+
+  .schedule-info{
+    border-left:1px solid var(--line-strong);
+    padding-left:40px;
+  }
+  .status-pill{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:9px 18px;
+    border:1px solid var(--line-strong);
+    border-radius:30px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .status-pill .dot{width:8px;height:8px;border-radius:50%;background:#6c6a63;}
+  .status-pill.open .dot{background:#7fbf6a;box-shadow:0 0 8px #7fbf6a;}
+  .status-pill.closed .dot{background:#c2694e;}
+  .schedule-info h3{font-size:24px;margin-bottom:14px;font-weight:600;}
+  .schedule-info p{color:var(--cream-dim);font-size:15px;margin-bottom:14px;}
+  .schedule-info p strong{color:var(--copper-light);font-weight:600;}
+
+  /* ============ UBICACIÓN ============ */
+  .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .map-box{position:relative;min-height:440px;background:var(--charcoal-2);filter:grayscale(.35) contrast(1.05);}
+  .map-box iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:invert(90%) contrast(90%);}
+  .location-info{background:var(--charcoal);padding:56px 48px;display:flex;flex-direction:column;justify-content:center;}
+  .loc-row{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);}
+  .loc-row:last-of-type{border-bottom:none;}
+  .loc-icon{
+    width:22px;height:22px;color:var(--copper-light);flex-shrink:0;margin-top:3px;
+  }
+  .loc-row strong{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .loc-row span, .loc-row a.plain{font-size:16px;color:var(--cream);}
+  .loc-actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+
+  /* ============ CTA ============ */
+  .cta{
+    background:linear-gradient(120deg, var(--copper-light), var(--copper) 55%, var(--copper-dark));
+    color:#171310;
+    padding:100px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta .stripes span{background:linear-gradient(180deg, transparent, rgba(23,19,16,0.4) 40%, rgba(23,19,16,0.6) 55%, transparent);}
+  .cta-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+  .cta h2{font-size:clamp(30px,4.4vw,50px);max-width:14ch;line-height:1.05;color:#171310;}
+  .cta p{margin-top:14px;font-size:15.5px;max-width:38ch;color:#3a2c17;}
+  .cta .btn-primary{background:#171310;color:var(--copper-light);}
+  .cta .btn-primary:hover{box-shadow:0 14px 30px -10px rgba(23,19,16,0.45);}
+  .cta .btn-ghost{border-color:rgba(23,19,16,.35);color:#171310;}
+  .cta .btn-ghost:hover{border-color:#171310;}
+  .cta-actions{display:flex;gap:16px;flex-wrap:wrap;}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--black);padding:64px 0 32px;border-top:1px solid var(--line);}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;margin-bottom:50px;}
+  .footer-brand p{color:var(--muted);font-size:14px;margin-top:16px;max-width:34ch;}
+  footer h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
+  footer .flinks li{margin-bottom:11px;}
+  footer .flinks a{color:var(--cream-dim);font-size:14.5px;transition:color .25s;}
+  footer .flinks a:hover{color:var(--copper-light);}
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:26px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  }
+  .footer-bottom span{font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+
+  /* ============ WHATSAPP FLOAT ============ */
+  .wa-float{
+    position:fixed;
+    bottom:26px;right:26px;
+    z-index:200;
+    width:60px;height:60px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#3fd67a,#25c05a);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px -8px rgba(37,192,90,.6);
+    transition:transform .3s var(--ease);
+  }
+  .wa-float:hover{transform:scale(1.08);}
+  .wa-float svg{width:30px;height:30px;fill:#0a0a0b;}
+  .wa-ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:2px solid rgba(63,214,122,.55);
+    animation:ping 2.2s var(--ease) infinite;
+  }
+  @keyframes ping{
+    0%{transform:scale(1);opacity:.7;}
+    80%{transform:scale(1.7);opacity:0;}
+    100%{opacity:0;}
+  }
+  .wa-tip{
+    position:absolute;right:72px;top:50%;transform:translateY(-50%) translateX(6px);
+    background:var(--charcoal-3);color:var(--cream);
+    padding:9px 14px;border-radius:4px;font-size:13px;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+    border:1px solid var(--line-strong);
+  }
+  .wa-float:hover .wa-tip{opacity:1;transform:translateY(-50%) translateX(0);}
+  @media (max-width:640px){.wa-tip{display:none;}}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    nav.links, .header-actions .btn-ghost{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;gap:56px;}
+    .about-grid{grid-template-columns:1fr;gap:44px;}
+    .about-visual{aspect-ratio:16/9;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .schedule-wrap{grid-template-columns:1fr;gap:44px;}
+    .schedule-info{border-left:none;padding-left:0;border-top:1px solid var(--line-strong);padding-top:34px;}
+    .location-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    section{padding:80px 0;}
+    .hero{padding:130px 0 70px;}
+    .services-grid{grid-template-columns:1fr;}
+    .week-grid{grid-template-columns:repeat(4,1fr);}
+    .day-card:nth-child(n+5){margin-top:0;}
+    .cta-inner{flex-direction:column;align-items:flex-start;}
+    .footer-grid{grid-template-columns:1fr;gap:36px;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+    .location-info{padding:40px 26px;}
+    .rating-card{padding:28px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="#inicio" class="brand">
+      <span class="brand-mark">RR</span>
+      <span class="brand-word">BarberStudio</span>
+    </a>
+    <nav class="links">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#horario">Horario</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#ubicacion" class="btn btn-ghost btn-sm">Cómo llegar</a>
+      <a id="waNavBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Reservar turno</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#inicio">Inicio</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#horario">Horario</a>
+  <a href="#ubicacion">Ubicación</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Barbería en Berazategui</div>
+        <h1>Cuidado y estilo,<br><span class="accent">a la manera</span> de siempre.</h1>
+        <p class="lede">RR BarberStudio es un espacio pensado para el cuidado y el estilismo masculino: cortes precisos, barba prolija y atención personalizada, todos los días de la semana salvo el domingo.</p>
+        <div class="hero-cta">
+          <a id="waHeroBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Reservar por WhatsApp</a>
+          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+        <div class="hero-strip">
+          <div class="item">
+            <strong>Estado</strong>
+            <span><i id="hero-status-dot"></i><span id="hero-status-text">Cargando…</span></span>
+          </div>
+          <div class="item">
+            <strong>Dirección</strong>
+            <span>Calle 121 y Av. 7, Berazategui</span>
+          </div>
+          <div class="item">
+            <strong>Turnos</strong>
+            <span>Con turno o por orden de llegada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rating-card" data-reveal="fade">
+        <div class="stripes"><span></span><span></span><span></span></div>
+        <div class="rating-top">
+          <div>
+            <div class="rating-score">5,0</div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-sub">Valoración en Google</div>
+          </div>
+        </div>
+        <p class="rating-quote">
+          «Atención dedicada y resultado prolijo, corte tras corte.»
+          <span>Clientes de RR BarberStudio</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual" data-reveal>
+        <svg viewBox="0 0 200 200" fill="none" stroke="var(--copper-light)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="60" cy="150" r="16"/>
+          <circle cx="60" cy="150" r="6"/>
+          <circle cx="150" cy="150" r="16" stroke="var(--copper)"/>
+          <circle cx="150" cy="150" r="6" stroke="var(--copper)"/>
+          <path d="M72 138 L150 40" stroke="var(--copper)"/>
+          <path d="M60 134 L110 70" />
+          <path d="M110 70 L150 40" />
+          <path d="M20 40 L150 40" stroke="var(--cream-dim)" stroke-width="1.5" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">Quiénes somos</div>
+        <p style="margin-top:18px;">Un lugar de referencia para el cuidado masculino en Berazategui.</p>
+        <p>En RR BarberStudio combinamos técnica de barbería tradicional con atención cercana: cada visita empieza escuchando qué necesitás, para que salgas con un corte que realmente te represente. Trabajamos con calma, sin apuro, cuidando cada detalle.</p>
+        <p>Un espacio pensado para que vengas cuando quieras: con turno reservado para asegurar tu horario, o directamente por orden de llegada.</p>
+        <div class="about-facts">
+          <div><strong>5,0 / 5</strong><small>Valoración Google</small></div>
+          <div><strong>Lun–Sáb</strong><small>9:30 a 21:00 h</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Servicios</div>
+      <h2>Lo que hacemos por tu imagen</h2>
+      <p>Servicios de barbería pensados para cada estilo. Consultá precios y disponibilidad al reservar.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" data-reveal style="--d:0s">
+        <span class="service-num">01</span>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="14" cy="34" r="6"/><circle cx="14" cy="14" r="6"/><path d="M18 18 L38 38 M18 30 L38 10"/></svg>
+        <h3>Corte clásico</h3>
+        <p>Cortes a tijera y máquina, adaptados a la forma de tu rostro y a tu estilo de siempre.</p>
+      </div>
+      <div class="service-card" data-reveal style="--d:.08s">
+        <span class="service-num">02</span>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 30c0 6 5 11 12 11s12-5 12-11c0-8-4-13-4-20a8 8 0 0 0-16 0c0 7-4 12-4 20Z"/></svg>
+        <h3>Arreglo de barba</h3>
+        <p>Perfilado, prolijado y definición de contorno para una barba cuidada y pareja.</p>
+      </div>
+      <div class="service-card" data-reveal style="--d:.16s">
+        <span class="service-num">03</span>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="14" cy="34" r="6"/><circle cx="14" cy="14" r="6"/><path d="M18 18 L38 38 M18 30 L38 10"/><path d="M8 24h4" opacity=".6"/></svg>
+        <h3>Corte + barba</h3>
+        <p>El combo completo: corte y barba en una sola visita, con terminación pareja.</p>
+      </div>
+      <div class="service-card" data-reveal style="--d:0s">
+        <span class="service-num">04</span>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 38 34 14a4 4 0 0 1 6 6L16 44Z"/><path d="M10 38 6 42"/></svg>
+        <h3>Afeitado a navaja</h3>
+        <p>Afeitado clásico con toalla caliente y navaja, para un acabado suave y preciso.</p>
+      </div>
+      <div class="service-card" data-reveal style="--d:.08s">
+        <span class="service-num">05</span>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 24c4-10 12-16 16-16s12 6 16 16-12 16-16 16-20-6-16-16Z"/><path d="M24 8v32" opacity=".5"/></svg>
+        <h3>Diseño y perfilado</h3>
+        <p>Líneas y diseños a máquina para un terminado moderno y con carácter.</p>
+      </div>
+      <div class="service-card" data-reveal style="--d:.16s">
+        <span class="service-num">06</span>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="10" y="10" width="28" height="28" rx="3"/><path d="M10 20h28M20 10v28" opacity=".55"/></svg>
+        <h3>Atención personalizada</h3>
+        <p>Asesoramiento según tu tipo de cabello y rutina, para mantener el resultado en casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORARIO ============ -->
+<section class="schedule" id="horario">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Horario</div>
+      <h2>Te esperamos toda la semana</h2>
+      <p>Abrimos de lunes a sábado en un horario amplio, para que encuentres tu momento.</p>
+    </div>
+
+    <div class="schedule-wrap">
+      <div class="week-grid" id="weekGrid" data-reveal></div>
+
+      <div class="schedule-info" data-reveal>
+        <div class="status-pill" id="statusPill">
+          <span class="dot"></span><span id="statusPillText">Consultando horario…</span>
+        </div>
+        <h3>¿Con turno o sin turno?</h3>
+        <p>Las dos opciones están disponibles. Podés venir directamente y te atendemos <strong>por orden de llegada</strong>, o si preferís asegurar tu horario, <strong>reservá tu turno por WhatsApp</strong> con anticipación.</p>
+        <p>Horario: <strong>lunes a sábado, de 9:30 a 21:00 h.</strong> Domingo permanecemos cerrados.</p>
+        <a id="waScheduleBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top:10px;">Reservar mi turno</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section id="ubicacion">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Ubicación</div>
+      <h2>Encontranos en Berazategui</h2>
+      <p>En Calle 121 y Av. 7, a metros de las principales referencias de la zona.</p>
+    </div>
+
+    <div class="location-grid" data-reveal>
+      <div class="map-box">
+        <iframe
+          src="https://maps.google.com/maps?q=Calle%20121%20y%20Av.%207%2C%20Berazategui%2C%20Buenos%20Aires&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de RR BarberStudio en el mapa">
+        </iframe>
+      </div>
+      <div class="location-info">
+        <div class="loc-row">
+          <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.4 7-13a7 7 0 1 0-14 0c0 5.6 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <div>
+            <strong>Dirección</strong>
+            <span>Calle 121 y Av. 7 715, Berazategui</span>
+          </div>
+        </div>
+        <div class="loc-row">
+          <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 8.3 6.7 15 15 15l3-4-6-3-2 2c-2.5-1.2-4.8-3.5-6-6l2-2-3-6z"/></svg>
+          <div>
+            <strong>Teléfono</strong>
+            <a class="plain" href="tel:+541132187410">011 3218-7410</a>
+          </div>
+        </div>
+        <div class="loc-row">
+          <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div>
+            <strong>Horario</strong>
+            <span>Lun a sáb, 9:30–21:00 h · Dom cerrado</span>
+          </div>
+        </div>
+        <div class="loc-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Calle+121+y+Av.+7+715%2C+Berazategui%2C+Buenos+Aires" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Cómo llegar</a>
+          <a id="waLocationBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="stripes"><span style="left:10%"></span><span style="left:45%"></span><span style="left:82%"></span></div>
+  <div class="container">
+    <div class="cta-inner" data-reveal="fade">
+      <div>
+        <h2>Reservá tu turno hoy mismo.</h2>
+        <p>Escribinos por WhatsApp o llamanos. También podés venir sin turno, por orden de llegada.</p>
+      </div>
+      <div class="cta-actions">
+        <a id="waCtaBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Escribir por WhatsApp</a>
+        <a href="tel:+541132187410" class="btn btn-ghost">Llamar ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark">RR</span>
+          <span class="brand-word">BarberStudio</span>
+        </div>
+        <p>Barbería de hombre en Berazategui. Cuidado, estilo y atención personalizada, de lunes a sábado.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul class="flinks">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#horario">Horario</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul class="flinks">
+          <li><a href="tel:+541132187410">011 3218-7410</a></li>
+          <li><a href="#" id="waFooterBtn" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><span style="color:var(--cream-dim);font-size:14.5px;">Calle 121 y Av. 7 715, Berazategui</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>RR BarberStudio — Berazategui</span>
+      <span id="yearNow">© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a id="waFloatBtn" href="#" target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp">
+  <span class="wa-ring"></span>
+  <span class="wa-tip">Escribinos por WhatsApp</span>
+  <svg viewBox="0 0 32 32"><path d="M16.01 3C9.38 3 4 8.36 4 14.98c0 2.35.66 4.55 1.8 6.43L4 29l7.77-1.75a12.9 12.9 0 0 0 4.24.75c6.63 0 12.01-5.36 12.01-11.98C28 8.36 22.63 3 16.01 3zm0 21.9c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-4.6 1.04 1.02-4.5-.2-.31a9.85 9.85 0 0 1-1.6-5.31c0-5.47 4.47-9.92 9.95-9.92 5.47 0 9.94 4.45 9.94 9.92 0 5.48-4.47 9.42-9.96 9.42zm5.46-7.42c-.3-.15-1.78-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.65-.94-2.25-.25-.6-.5-.5-.68-.51h-.58c-.2 0-.53.07-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.27 5.17 4.58.72.31 1.29.5 1.73.64.73.23 1.4.2 1.92.12.59-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.07-.13-.27-.2-.57-.35z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- WhatsApp links ---------- */
+  var waNumber = "5491132187410";
+  var waMsg = encodeURIComponent("Hola! Quiero reservar un turno en RR BarberStudio 💈");
+  var waLink = "https://wa.me/" + waNumber + "?text=" + waMsg;
+  ["waNavBtn","waHeroBtn","waScheduleBtn","waLocationBtn","waCtaBtn","waFooterBtn","waFloatBtn"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.setAttribute("href", waLink);
+  });
+
+  /* ---------- header on scroll ---------- */
+  var header = document.getElementById("siteHeader");
+  var onScroll = function(){
+    if(window.scrollY > 40){ header.classList.add("scrolled"); }
+    else{ header.classList.remove("scrolled"); }
+  };
+  document.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.getElementById("burgerBtn");
+  var panel = document.getElementById("mobilePanel");
+  burger.addEventListener("click", function(){
+    var isOpen = panel.classList.toggle("open");
+    burger.classList.toggle("open", isOpen);
+    burger.setAttribute("aria-expanded", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  });
+  panel.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      panel.classList.remove("open");
+      burger.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+
+  /* ---------- scroll reveal ---------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:"0px 0px -60px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+  }
+
+  /* ---------- schedule data + status ---------- */
+  var days = [
+    {label:"Lun", open:true},
+    {label:"Mar", open:true},
+    {label:"Mié", open:true},
+    {label:"Jue", open:true},
+    {label:"Vie", open:true},
+    {label:"Sáb", open:true},
+    {label:"Dom", open:false}
+  ];
+  var OPEN_HOUR = 9.5, CLOSE_HOUR = 21;
+
+  var weekGrid = document.getElementById("weekGrid");
+  var now = new Date();
+  var jsDay = now.getDay(); // 0 = domingo
+  var todayIndex = jsDay === 0 ? 6 : jsDay - 1; // reindex: 0=lun ... 6=dom
+
+  days.forEach(function(day, i){
+    var card = document.createElement("div");
+    card.className = "day-card" + (day.open ? " open-day" : " closed") + (i === todayIndex ? " today" : "");
+    card.innerHTML =
+      '<div class="d">' + day.label + '</div>' +
+      '<div class="h">' + (day.open ? "9:30–21:00" : "Cerrado") + '</div>';
+    weekGrid.appendChild(card);
+  });
+
+  var currentHour = now.getHours() + now.getMinutes() / 60;
+  var todayOpen = days[todayIndex].open;
+  var isOpenNow = todayOpen && currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR;
+
+  var heroDot = document.getElementById("hero-status-dot");
+  var heroText = document.getElementById("hero-status-text");
+  var pill = document.getElementById("statusPill");
+  var pillText = document.getElementById("statusPillText");
+
+  if(isOpenNow){
+    heroDot.classList.add("open");
+    heroText.textContent = "Abierto ahora · cierra 21:00 h";
+    pill.classList.add("open");
+    pillText.textContent = "Abierto ahora";
+  } else {
+    heroDot.classList.add("closed");
+    pill.classList.add("closed");
+    if(todayOpen && currentHour < OPEN_HOUR){
+      heroText.textContent = "Cerrado · abre hoy a las 9:30 h";
+      pillText.textContent = "Abre hoy a las 9:30 h";
+    } else {
+      heroText.textContent = "Cerrado ahora";
+      pillText.textContent = "Cerrado · abre el próximo día hábil";
+    }
+  }
+
+  /* ---------- year ---------- */
+  document.getElementById("yearNow").textContent = "© " + now.getFullYear();
+
+})();
+</script>
+</body>
+</html>
